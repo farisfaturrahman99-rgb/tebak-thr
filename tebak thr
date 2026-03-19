@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tebak THR 🎁</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+    }
+
+    .container {
+      margin-top: 60px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+
+    .buttons {
+      margin-top: 25px;
+    }
+
+    button {
+      margin: 10px;
+      padding: 15px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #00c853;
+      color: white;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🎁 Tebak THR 🎁</h1>
+  <p>Pilih nominal, siapa tau rezeki kamu 😄</p>
+
+  <div class="buttons">
+    <button onclick="tebak(5000)">5 RB</button>
+    <button onclick="tebak(10000)">10 RB</button>
+    <button onclick="tebak(20000)">20 RB</button>
+    <button onclick="tebak(50000)">50 RB</button>
+    <button onclick="tebak(100000)">100 RB</button>
+  </div>
+
+  <div id="result"></div>
+
+  <br>
+  <button onclick="resetGame()">Main Lagi 🔄</button>
+</div>
+
+<script>
+  const hadiah = [5000, 10000, 20000, 50000, 100000];
+  let pilihanBenar = randomHadiah();
+  let sudahMain = false;
+
+  function randomHadiah() {
+    return hadiah[Math.floor(Math.random() * hadiah.length)];
+  }
+
+  function tebak(pilihan) {
+    if (sudahMain) return;
+    sudahMain = true;
+
+    const result = document.getElementById("result");
+
+    if (pilihan === pilihanBenar) {
+      result.innerHTML = "🎉 SELAMAT! Kamu dapat THR Rp " + pilihan.toLocaleString('id-ID');
+    } else {
+      result.innerHTML = "❌ Belum beruntung 😢 THR yang benar: Rp " + pilihanBenar.toLocaleString('id-ID');
+    }
+  }
+
+  function resetGame() {
+    pilihanBenar = randomHadiah();
+    sudahMain = false;
+    document.getElementById("result").innerHTML = "";
+  }
+</script>
+
+</body>
+</html>
